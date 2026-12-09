@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Corner for Grown-ups</title>
+<meta name="claude:search" content="A personal bookshelf of small illustrated books for grown-ups, drawn as a playful orange shelf with soft plush toys against a peach wall. Visitors poke the plushies to make them squeak and talk, pull a book from the shelf, open it, and flip through pages with a page-turn animation and a soft paper sound. Like a picture book or poetry chapbook collection.">
+<link rel="icon" href="../logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lilita+One&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, soft, toy-like — a reading corner made of clay.
+   IDEA: Yuhan's own picture of a chunky orange shelf IS the shelf; its spines are real books you pull out.
+   PICTURE: the shelf image, large and centred, melting into a wall of the same peach.
+   COLOUR and TYPE: peach wall, toy orange, cobalt blue, leaf green; Fredoka rounded for the room, each book picks its own font.
+   LAYOUT: small title, big shelf, the opened book floats on a blurred peach room. */
+:root{color-scheme:light dark;--wall:light-dark(#e8bb9b,#3a2a22);--wall2:light-dark(#f1c6a6,#4a3529);--ink:light-dark(#3b2516,#f6e6d8);--orange:#f0642c;--blue:#2c55c0;--green:#1f7a3e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,var(--wall2),var(--wall) 75%);color:var(--ink);font:16px/1.55 "Fredoka",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.home{position:absolute;top:14px;left:16px;font-size:14px;color:var(--ink);opacity:.75;text-decoration:none;padding:8px 12px;border-radius:999px;background:rgba(255,250,242,.5)}
+.home:hover{opacity:1;background:rgba(255,250,242,.85)}
+.top{text-align:center;padding:clamp(24px,4vw,44px) 16px 0}
+.top h1{font:400 clamp(34px,5.5vw,52px)/1.05 "Lilita One","Fredoka",sans-serif;letter-spacing:.01em;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0 auto;max-width:46ch;opacity:.8}
+</style>
+<a class="home" href="../#things">← back to the afternoon</a>
+<header class="top">
+  <h1>A little corner for real grown-ups</h1>
+  <p>We deserve small, cute books too. Pull one out, open it, and turn the pages slowly.</p>
+</header>
+
+<style>
+.room{padding:18px 16px 56px;display:flex;flex-direction:column;align-items:center}
+.scene{position:relative;width:min(100%,720px);aspect-ratio:1;border-radius:28px;overflow:hidden;background:url(img/room.webp) center/cover;box-shadow:0 30px 60px -30px rgba(80,30,0,.45)}
+.sp{position:absolute;border:0;padding:0;background-image:url(img/room.webp);background-repeat:no-repeat;border-radius:3px 3px 0 0;transition:transform .35s cubic-bezier(.3,1.5,.5,1),filter .2s,box-shadow .35s}
+.sp:hover,.sp:focus-visible{transform:translateY(calc(var(--k)*-26px));filter:brightness(1.08);box-shadow:0 10px 14px -6px rgba(40,10,0,.45)}
+.sp.mine{border-radius:calc(var(--k)*5px) calc(var(--k)*5px) 0 0;box-shadow:inset 0 calc(var(--k)*3px) calc(var(--k)*4px) rgba(255,255,255,.18),2px 0 4px rgba(0,0,0,.3)}
+.lbl{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--k)*14px);writing-mode:vertical-rl;font:400 calc(var(--k)*15px)/1.2 "Lilita One","Fredoka",sans-serif;letter-spacing:.04em;text-shadow:0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.12);white-space:nowrap;text-align:start;pointer-events:none}
+.tip{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);white-space:nowrap;background:#fffaf2;color:#3b2516;border-radius:999px;padding:4px 12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.sp:hover .tip,.sp:focus-visible .tip{opacity:1}
+.star{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(calc(var(--k)*-14px))}90%{transform:translateY(calc(var(--k)*-4px))}}
+.star:hover,.star:focus-visible{animation:none}
+.toy{position:absolute;z-index:3;border:0;padding:0;background:transparent center/100% 100% no-repeat;cursor:pointer;transform-origin:50% 100%;filter:drop-shadow(0 2px 2px rgba(60,20,0,.18))}
+.toy:focus-visible{outline:none;filter:drop-shadow(0 0 5px #fff)}
+.toy.squish{animation:squish .6s cubic-bezier(.3,1.6,.5,1)}
+.toy.hop{animation:hop .55s ease-out}
+.toy.wiggle{animation:wiggle .6s ease-in-out}
+@keyframes squish{25%{transform:scale(1.07,.9)}55%{transform:scale(.97,1.04)}80%{transform:scale(1.01,.99)}100%{transform:none}}
+@keyframes hop{15%{transform:scale(1.05,.93)}45%{transform:translateY(calc(var(--k)*-22px)) scale(.97,1.04)}75%{transform:translateY(0) scale(1.05,.94)}100%{transform:none}}
+@keyframes wiggle{20%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}100%{transform:none}}
+.bub{position:absolute;transform:translate(-50%,-100%);background:#fffaf2;color:#3b2516;border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.3;max-width:min(220px,40%);width:max-content;text-align:center;box-shadow:0 6px 16px rgba(60,20,0,.2);pointer-events:none;animation:pop .3s cubic-bezier(.3,1.6,.5,1);z-index:5}
+.bub::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.bub.bye{opacity:0;transition:opacity .4s}
+@keyframes pop{from{transform:translate(-50%,-80%) scale(.6);opacity:0}}
+</style>
+<main class="room">
+  <div class="scene" id="scene" role="group" aria-label="Bookshelf"></div>
+</main>
+
+<style>
+.lamp{position:fixed;inset:0;background:rgba(232,187,155,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:50;padding:16px}
+:root[data-theme=dark] .lamp{background:rgba(40,28,22,.85)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lamp{background:rgba(40,28,22,.85)}}
+.lamp.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.stage{position:relative;perspective:2200px;--pw:min(42vw,320px);--ph:calc(var(--pw)*1.38);width:calc(var(--pw)*2);height:var(--ph);touch-action:pan-y}
+.book{position:absolute;inset:0;transition:transform .7s ease;transform-style:preserve-3d;filter:drop-shadow(0 24px 24px rgba(80,30,0,.3))}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.3,1)}
+.leaf.f{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:4px 16px 16px 4px;background:var(--paper);color:var(--pink);box-shadow:inset 12px 0 18px -12px rgba(0,0,0,.25)}
+.face.back{transform:rotateY(180deg);border-radius:16px 4px 4px 16px;box-shadow:inset -12px 0 18px -12px rgba(0,0,0,.25)}
+.pic{display:flex;align-items:flex-start;justify-content:center;padding:12% 10%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{border:2px dashed currentColor;border-radius:18px;opacity:.55;padding:10% 9%;text-align:center;font-size:clamp(12px,1.5vw,15px);line-height:1.4}
+.ph em{display:block;font-style:normal;font-size:12px;margin-bottom:6px;opacity:.8}
+.say{position:absolute;left:6%;right:6%;bottom:6%;color:var(--pink);font-size:clamp(12px,1.75vw,20px);line-height:1.28;text-align:center;text-wrap:balance;text-shadow:0 0 3px var(--paper),0 0 8px var(--paper),0 0 16px var(--paper),0 0 24px var(--paper)}
+.say.at{right:auto;bottom:auto;width:62%}
+.pg{position:absolute;bottom:1.6%;font-size:11px;opacity:.6;color:var(--pink)}
+.face:not(.back) .pg{right:4%}.face.back .pg{left:4%}
+.cover{display:flex;flex-direction:column;justify-content:space-between;padding:14% 12%;background:var(--cover);color:var(--coverink)}
+.cover h2{margin:0;font-size:clamp(22px,3.6vw,38px);line-height:1.05;font-weight:400}
+.cover p{margin:0;font-size:14px;opacity:.85}
+.end{display:flex;align-items:center;justify-content:center;background:var(--cover);color:var(--coverink);font-size:18px}
+.bar{display:flex;gap:10px;align-items:center;z-index:2}
+.bar button{min-width:44px;min-height:44px;border-radius:999px;border:0;background:var(--blue);color:#fff;padding:0 18px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 4px 10px rgba(0,0,0,.15)}
+.bar button.alt{background:var(--orange)}
+.bar span{min-width:96px;text-align:center;font-size:14px}
+.x{position:absolute;top:14px;right:14px}
+</style>
+<div class="lamp" id="lamp" role="dialog" aria-modal="true" aria-label="Open book">
+  <div class="bar x"><button id="snd" class="alt" aria-label="Toggle sound">Sound on</button><button id="close" aria-label="Close book">Close</button></div>
+  <div class="stage" id="stage"><div class="book" id="book"></div></div>
+  <div class="bar"><button id="prev" aria-label="Previous page">←</button><span id="count"></span><button id="next" aria-label="Next page">→</button></div>
+</div>
+
+<script>
+{
+// Spines in the shelf picture, in image pixels (1024 x 1024): [left, right, top, bottom of the visible part above the plushies]
+const SPINES=[
+ [337,348,376,521],[349,359,383,517],[369,384,386,521],[389,410,365,521],[416,430,378,521],[430,455,379,491],
+ [456,475,405,462],[499,524,390,491],[525,551,401,490],[552,563,366,491],[577,600,376,491],
+ [336,350,713,740],[351,368,709,740],[368,384,683,740],[384,402,684,740],[403,422,680,740],[423,456,680,740],
+ [456,473,694,740],[475,497,701,773],[504,525,693,773],[525,554,687,773],[572,598,662,776],[599,628,688,776]
+];
+// Written books, each sitting on one spine (index into SPINES). Each book has its own look.
+const BOOKS=[
+ {spine:21,spineBox:[571,650,621,890],hides:[22],spineLook:{bg:'#1f45ad',dark:'#122665',ink:'rgba(255,240,220,.82)',lines:['There Are Weird','Grown-ups Too']},lettered:true,coverImg:'img/b1-cover.webp',endImg:'img/b1-end.webp',title:'There Are Weird Grown-ups Too',by:'Yuhan',font:'"Patrick Hand",cursive',
+  cover:'#2c55c0',coverink:'#fff3e6',paper:'#fffaf2',ink:'#2a2f5c',
+  pages:[
+   {img:'img/b1-01.webp',v:3,scene:'A playground full of funny, odd little kids, and one tall grown-up peeking in, curious',text:'There are lots of weird kids in the world. So, to be fair, there must be weird grown-ups too.'},
+   {img:'img/b1-02.webp',v:3,scene:'A grown-up at a dinner table, cake in front of them, broccoli pushed far away',text:'Some weird grown-ups pick cake over broccoli. Every single time.'},
+   {img:'img/b1-03.webp',v:3,scene:'A grown-up on a sofa, crying happily into a tissue at a movie, popcorn in their lap',text:'Some cry at movies. And at puppies. And sometimes at a really good sandwich.'},
+   {img:'img/b1-04.webp',v:3,scene:'A grown-up on a city sidewalk, arms wide, singing loudly while pigeons scatter',text:'Some just want to sing, loudly, right in the middle of the street.'},
+   {img:'img/b1-05.webp',v:3,scene:'A grown-up with big headphones dancing in a shopping mall while shoppers stare',text:'Some dance in the shopping mall, because the song in their ears is just too good.'},
+   {img:'img/b1-06.webp',v:3,scene:'A grown-up stopped on a path, frozen in delight, looking up at a tiny singing bird',text:'Some stop everything to listen to one small bird singing its whole heart out.'},
+   {img:'img/b1-07.webp',v:3,scene:'A grown-up hugging a cat in one panel and frowning at the same cat in the next',text:'Some love very fast, and grumble very fast, sometimes in the same afternoon.'},
+   {img:'img/b1-08.webp',v:3,scene:'A grown-up talking happily while a friend listens, speech bubbles looping like spaghetti',text:'Some talk and talk and talk, and forget where the story was going. (Somewhere nice.)'},
+   {img:'img/b1-09.webp',v:3,scene:'A grown-up asleep at a café table after a big lunch, a tiny drool, a sleepy cat beside them',text:'Some fall asleep after a really good lunch. Right there. Zzz.'},
+   {img:'img/b1-10.webp',v:3,scene:'A grown-up standing on a chair, shrieking at one very small worm on the floor',text:'Some are very brave grown-ups, except about worms. And bugs. Especially bugs.'},
+   {img:'img/b1-11.webp',v:3,scene:'All the weird grown-ups from the book together in a park, picnicking, singing, dancing, napping',text:'Grown-ups are supposed to have it all together. Weird grown-ups have some of it together, some of the time.'},
+   {img:'img/b1-12.webp',v:3,scene:'The reader-sized grown-up hugging themselves, the whole world (birds, trees, sun) smiling back',text:'And that is okay. Love your weird self. The world loves you too.'}
+  ]}
+];
+const BLANK={title:'Not written yet',by:'',blank:1,font:'"Fredoka",sans-serif',cover:'#f0642c',coverink:'#fff3e6',paper:'#fffaf2',ink:'#3b2516',pages:[]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scene=document.getElementById('scene');
+const FUZZ=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")`;
+scene.innerHTML=SPINES.map((s,i)=>{
+  if(BOOKS.some(x=>(x.hides||[]).includes(i)))return '';
+  const b=BOOKS.find(x=>x.spine===i);
+  const [l,r,t,btm]=b&&b.spineBox?[b.spineBox[0],b.spineBox[2],b.spineBox[1],b.spineBox[3]]:s;
+  const look=b&&b.spineLook;
+  const inner=look?`<span class="lbl" style="color:${look.ink}">${look.lines.map(esc).join('<br>')}</span>`:'';
+  const st='';
+  return `<button class="sp${b?' star':''}${look?' mine':''}" data-i="${i}" style="left:${l/10.24}%;top:${t/10.24}%;width:${(r-l)/10.24}%;height:${(btm-t)/10.24}%;--x:${l};--y:${t}${st}" aria-label="${esc(b?b.title:'A blank book')}"><span class="tip">${esc(b?b.title:'not written yet')}</span>${inner}</button>`;
+}).join('');
+// Plushies: [left, top, right, bottom] in image pixels, how they move, squeak pitch, what they say
+const TOYS=[
+ {fx:'blip',pitch:1.6,box:[237,197,299,290],a:'wiggle',say:['Low maintenance. Like you, hopefully.','Sunlight, water, a nap. Done.']},
+ {fx:'squeak',pitch:1.8,box:[466,160,595,291],a:'squish',say:['Ears up. Hard week?','I\'m soft on purpose.']},
+ {fx:'boing',pitch:1.2,box:[606,226,725,286],a:'squish',say:['Flaky, but lovable.','Butter makes everything better.']},
+ {fx:'chirp',pitch:2,box:[720,141,812,273],a:'wiggle',say:['Water yourself too.','Bloom whenever. No rush.']},
+ {fx:'pop',pitch:1.3,box:[607,394,681,489],a:'hop',say:['Fun guy. Fungi. Sorry.','I grow best in the quiet.']},
+ {fx:'giggle',pitch:2,box:[339,529,410,607],a:'hop',say:['Tiny now. Oak later.']},
+ {fx:'giggle',pitch:1.85,box:[387,533,445,604],a:'hop',say:['We\'re a team. Tiny team.']},
+ {fx:'wah',pitch:0.6,box:[437,474,508,594],a:'wiggle',say:['I\'m not a vegetable, I\'m a mood.']},
+ {fx:'squeak',pitch:1.5,box:[506,502,592,597],a:'squish',say:['Just peachy. Mostly.','Sweet inside. Like you.']},
+ {fx:'pop',pitch:1.7,box:[688,523,736,583],a:'hop',say:['Hiding up here with the cactus.']},
+ {fx:'hoot',pitch:0.9,box:[629,643,747,782],a:'wiggle',say:['Who? You. You\'re allowed to rest.','I read at night. Obviously.']},
+ {fx:'boing',pitch:1.0,box:[67,654,279,979],a:'squish',say:['You\'re doing fine. Ripe things take time.','Wearing a hat. Feeling brave.']},
+ {fx:'squeak',pitch:1.35,box:[325,780,482,976],a:'squish',say:['Otters hold hands so they don\'t drift. Find your person.']},
+ {fx:'ribbit',pitch:0.7,box:[483,786,574,911],a:'hop',say:['Hop. Small steps count.','Ribbit means "you got this".']},
+ {fx:'slow',pitch:0.8,box:[565,791,713,959],a:'squish',say:['Slow is still moving.','I carry my home. It\'s fine.']},
+ {fx:'growl',pitch:0.3,box:[719,678,992,962],a:'wiggle',say:['I look grumpy. I just want a hug.','Fluffy and misunderstood.']}
+];
+scene.insertAdjacentHTML('beforeend',TOYS.map((t,i)=>{const [l,tp,r,b]=t.box;return `<button class="toy" data-t="${i}" style="left:${l/10.24}%;top:${tp/10.24}%;width:${(r-l)/10.24}%;height:${(b-tp)/10.24}%;background-image:url(img/toy${i}.webp)" aria-label="Poke a plushie"></button>`}).join(''));
+scene.querySelectorAll('.sp.mine').forEach(el=>{const b=BOOKS.find(x=>x.spine===+el.dataset.i),L=b.spineLook;
+  el.style.background=`${FUZZ},linear-gradient(90deg,${L.dark} 0%,${L.bg} 28%,${L.bg} 70%,#3561c4 86%,${L.bg} 100%)`;});
+const sps=[...scene.querySelectorAll('.sp:not(.mine)')];
+function fit(){
+  const k=scene.clientWidth/1024;scene.style.setProperty('--k',k);
+  sps.forEach(el=>{el.style.backgroundSize=`${scene.clientWidth}px ${scene.clientWidth}px`;el.style.backgroundPosition=`${-el.style.getPropertyValue('--x')*k}px ${-el.style.getPropertyValue('--y')*k}px`});
+}
+const ro=new ResizeObserver(fit);ro.observe(scene);
+
+// sound: a soft paper rustle, made on the fly (no audio files)
+let ac,soundOn=true;
+function rustle(kind){
+  if(!soundOn)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const d=kind==='open'?.5:.38,n=Math.floor(ac.sampleRate*d),buf=ac.createBuffer(1,n,ac.sampleRate),x=buf.getChannelData(0);
+    for(let i=0;i<n;i++){const t=i/n;x[i]=(Math.random()*2-1)*Math.sin(Math.PI*Math.min(1,t*1.6))*Math.pow(1-t,1.5)*(0.6+0.4*Math.random())}
+    const s=ac.createBufferSource();s.buffer=buf;
+    const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.7;
+    const now=ac.currentTime;f.frequency.setValueAtTime(kind==='open'?900:1600,now);f.frequency.exponentialRampToValueAtTime(kind==='open'?2600:4800,now+d);
+    const g=ac.createGain();g.gain.value=kind==='open'?.7:.45;
+    s.connect(f).connect(g).connect(ac.destination);s.start();
+  }catch(e){}
+}
+
+function tone(type,f0,f1,dur,at,vol,lp){
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.03,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let n=o;if(lp){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);n=f}
+  n.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02);return o;
+}
+function wobble(o,rate,depth,dur){const l=ac.createOscillator(),d=ac.createGain();l.frequency.value=rate;d.gain.value=depth;l.connect(d).connect(o.frequency);l.start();l.stop(ac.currentTime+dur)}
+const SFX={
+  squeak:p=>{tone('triangle',520*p,990*p,.12,0,.22);tone('triangle',990*p,620*p,.12,.1,.15)},
+  blip:p=>{tone('sine',700*p,900*p,.08,0,.2);tone('sine',900*p,1200*p,.08,.1,.18)},
+  boing:p=>{const o=tone('sine',170*p,520*p,.45,0,.3);wobble(o,14,45*p,.45)},
+  chirp:p=>{tone('triangle',1500*p/2,2400*p/2,.08,0,.15);tone('triangle',1500*p/2,2600*p/2,.08,.13,.15)},
+  pop:p=>{tone('sine',900*p,160,.09,0,.35)},
+  giggle:p=>[1,1.2,1.08,1.35].forEach((m,i)=>tone('triangle',520*p*m,600*p*m,.06,i*.085,.16)),
+  wah:p=>{tone('sawtooth',210,160,.5,0,.16,700)},
+  hoot:p=>{tone('sine',440*p,410*p,.22,0,.28);tone('sine',400*p,360*p,.3,.3,.25)},
+  ribbit:p=>{for(let i=0;i<2;i++){const o=tone('sawtooth',150,120,.16,i*.2,.22,900);wobble(o,32,40,.4)}},
+  slow:p=>{tone('sine',240,150,.7,0,.28)},
+  growl:p=>{const o=tone('sawtooth',95,75,.55,0,.22,550);wobble(o,22,18,.55)}
+};
+function poke(t){
+  if(!soundOn)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();SFX[t.fx](t.pitch*(0.95+Math.random()*0.1))}catch(e){}
+}
+let lastPoke=0;
+const said={};
+scene.querySelectorAll('.toy').forEach(el=>el.addEventListener('click',e=>{
+  e.stopPropagation();
+  const t=TOYS[+el.dataset.t];
+  el.classList.remove('squish','hop','wiggle');void el.offsetWidth;el.classList.add(t.a);
+  scene.querySelectorAll('.bub').forEach(b=>b.remove());
+  const n=said[el.dataset.t]=((said[el.dataset.t]??-1)+1)%t.say.length;
+  const b=document.createElement('div');b.className='bub';b.textContent=t.say[n];poke(t);lastPoke=Date.now();
+  b.style.left=Math.min(88,Math.max(12,(t.box[0]+t.box[2])/20.48))+'%';b.style.top=(t.box[1]/10.24-1)+'%';
+  scene.appendChild(b);
+  setTimeout(()=>b.classList.add('bye'),2600);setTimeout(()=>b.remove(),3100);
+}));
+
+// the flip book
+const lamp=document.getElementById('lamp'),bookEl=document.getElementById('book'),stage=document.getElementById('stage'),count=document.getElementById('count');
+let cur=0,leaves=[],N=0,open=null;
+const picFace=p=>p.img?`<img src="${esc(p.img)}${p.v?'?v='+p.v:''}" alt="${esc(p.scene)}">`:`<div class="ph"><em>Picture to make</em>${esc(p.scene)}</div>`;
+function build(b){
+  const P=b.pages;
+  const F=[b.coverImg?`<div class="face pic"><img src="${esc(b.coverImg)}" alt="${esc(b.title)}"></div>`:`<div class="face cover" style="font-family:${b.font}"><h2>${esc(b.title)}</h2><p>${b.blank?'This one is still blank. Bring me some words.':'by '+esc(b.by)}</p></div>`];
+  P.forEach((p,i)=>F.push(`<div class="face pic">${picFace(p)}${b.lettered&&p.img?'':`<div class="say${Array.isArray(p.pos)?' at':''}" style="font-family:${b.font}${Array.isArray(p.pos)?`;left:${p.pos[0]}%;top:${p.pos[1]}%`:''}">${esc(p.text)}</div>`}<span class="pg">${i+1}</span></div>`));
+  F.push(b.endImg?`<div class="face pic"><img src="${esc(b.endImg)}" alt="The end"></div>`:`<div class="face end" style="font-family:${b.font}">${P.length?'the end':'…'}</div>`);
+  if(F.length%2)F.push(`<div class="face end"></div>`);
+  const L=[];for(let i=0;i<F.length;i+=2)L.push(F[i]+F[i+1].replace('class="face','class="face back'));
+  bookEl.style.cssText=`--paper:${b.paper};--pink:${b.ink};--cover:${b.cover};--coverink:${b.coverink}`;
+  bookEl.innerHTML=L.map(l=>`<div class="leaf">${l}</div>`).join('');
+  leaves=[...bookEl.children];N=leaves.length;cur=0;nP=P.length;layout();
+}
+let nP=0;
+function layout(){
+  leaves.forEach((l,i)=>{const f=i<cur;l.classList.toggle('f',f);l.style.zIndex=f?i+1:N-i});
+  bookEl.style.transform=`translateX(${cur===0?'-25%':cur===N?'25%':'0'})`;
+  const a=2*cur-1,z=Math.min(2*cur,nP);
+  count.textContent=cur===0?'Cover':cur===N||a>nP?'The end':a===z?`Page ${a} of ${nP}`:`Pages ${a}–${z} of ${nP}`;
+}
+function turn(dir){
+  if(dir>0&&cur<N){const l=leaves[cur];cur++;rustle();layout();l.style.zIndex=999;setTimeout(layout,800)}
+  else if(dir<0&&cur>0){cur--;const l=leaves[cur];rustle();layout();l.style.zIndex=999;setTimeout(layout,800)}
+}
+let opener=null;
+function openBook(i,el){
+  if(Date.now()-lastPoke<600)return;
+  open=BOOKS.find(b=>b.spine===i)||BLANK;opener=el;
+  build(open);lamp.classList.add('on');rustle('open');document.getElementById('next').focus();
+}
+function closeBook(){lamp.classList.remove('on');open=null;if(opener)opener.focus()}
+scene.querySelectorAll('.sp').forEach(el=>el.addEventListener('click',()=>openBook(+el.dataset.i,el)));
+document.getElementById('next').addEventListener('click',()=>turn(1));
+document.getElementById('prev').addEventListener('click',()=>turn(-1));
+document.getElementById('close').addEventListener('click',closeBook);
+const snd=document.getElementById('snd');
+snd.addEventListener('click',()=>{soundOn=!soundOn;snd.textContent=soundOn?'Sound on':'Sound off'});
+let sx=null,swiped=false;
+stage.addEventListener('click',e=>{if(swiped){swiped=false;return}const r=stage.getBoundingClientRect();turn(e.clientX>r.left+r.width/2?1:-1)});
+stage.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
+stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;turn(dx<0?1:-1)}});
+lamp.addEventListener('click',e=>{if(e.target===lamp)closeBook()});
+document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1);else if(e.key==='Escape')closeBook()});
+}
+</script>
+</body>
+</html>

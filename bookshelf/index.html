@@ -45,6 +45,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .sp:hover,.sp:focus-visible{transform:translateY(calc(var(--k)*-26px));filter:brightness(1.08);box-shadow:0 10px 14px -6px rgba(40,10,0,.45)}
 .sp.mine{border-radius:calc(var(--k)*5px) calc(var(--k)*5px) 0 0;box-shadow:inset 0 calc(var(--k)*3px) calc(var(--k)*4px) rgba(255,255,255,.18),2px 0 4px rgba(0,0,0,.3)}
 .lbl{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--k)*14px);writing-mode:vertical-rl;font:400 calc(var(--k)*15px)/1.2 "Lilita One","Fredoka",sans-serif;letter-spacing:.04em;text-shadow:0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.12);white-space:nowrap;text-align:start;pointer-events:none}
+.sp.mine,.sp.mine:hover,.sp.mine:focus-visible{animation:none;transform:none}
+.sp.mine:hover,.sp.mine:focus-visible{filter:brightness(1.15)}
 .tip{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);white-space:nowrap;background:#fffaf2;color:#3b2516;border-radius:999px;padding:4px 12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .sp:hover .tip,.sp:focus-visible .tip{opacity:1}
 .star{animation:nudge 2.6s ease-in-out infinite}
@@ -114,7 +116,7 @@ const SPINES=[
 ];
 // Written books, each sitting on one spine (index into SPINES). Each book has its own look.
 const BOOKS=[
- {spine:3,spineBox:[388,366,431,521],hides:[4],spineLook:{bg:'#1d6a3b',dark:'#0e3a1f',hi:'#2f8a52',ink:'rgba(255,240,220,.85)',lines:['The Quiet','Neighbours']},lettered:true,coverImg:'img/b2-cover.webp',endImg:'img/b2-end.webp',title:'The Quiet Neighbours',by:'Yuhan',font:'"Patrick Hand",cursive',
+ {spine:3,spineBox:[388,370,431,597],hides:[4],spineLook:{bg:'#0c4d22',dark:'#052712',hi:'#186a33',ink:'rgba(255,240,220,.78)',lines:['The Quiet','Neighbours']},lettered:true,coverImg:'img/b2-cover.webp',endImg:'img/b2-end.webp',title:'The Quiet Neighbours',by:'Yuhan',font:'"Patrick Hand",cursive',
   cover:'#2f6fae',coverink:'#fff6e6',paper:'#f6efe0',ink:'#262626',
   pages:[
    {img:'img/b2-01.webp',scene:'',text:"Sometimes I stop under a big, big tree in Singapore, and hold my breath."},

@@ -116,7 +116,7 @@ const SPINES=[
 ];
 // Written books, each sitting on one spine (index into SPINES). Each book has its own look.
 const BOOKS=[
- {spine:3,spineBox:[388,370,431,597],hides:[4],spineLook:{bg:'#0c4d22',dark:'#052712',hi:'#186a33',ink:'rgba(255,240,220,.78)',lines:['The Quiet','Neighbours']},lettered:true,coverImg:'img/b2-cover.webp',endImg:'img/b2-end.webp',title:'The Quiet Neighbours',by:'Yuhan',font:'"Patrick Hand",cursive',
+ {id:'quiet-neighbours',spine:3,spineBox:[388,370,431,597],hides:[4],spineLook:{bg:'#0c4d22',dark:'#052712',hi:'#186a33',ink:'rgba(255,240,220,.78)',lines:['The Quiet','Neighbours']},lettered:true,coverImg:'img/b2-cover.webp',endImg:'img/b2-end.webp',title:'The Quiet Neighbours',by:'Yuhan',font:'"Patrick Hand",cursive',
   cover:'#2f6fae',coverink:'#fff6e6',paper:'#f6efe0',ink:'#262626',
   pages:[
    {img:'img/b2-01.webp',v:2,scene:'',text:"Sometimes I stop under a big, big tree in Singapore, and hold my breath."},
@@ -136,7 +136,7 @@ const BOOKS=[
    {img:'img/b2-15.webp',scene:'',text:"\"Hmm. Maybe it's just me. It's very late.\" The trees go phew, and start giggling again."},
    {img:'img/b2-16.webp',scene:'',text:"The trees are always around us, and there will be more and more of them. When I think of that, I feel so lucky."}
   ]},
- {spine:21,spineBox:[571,650,621,890],hides:[22],spineLook:{bg:'#1f45ad',dark:'#122665',hi:'#3561c4',ink:'rgba(255,240,220,.82)',lines:['There Are Weird','Grown-ups Too']},lettered:true,coverImg:'img/b1-cover.webp',endImg:'img/b1-end.webp',title:'There Are Weird Grown-ups Too',by:'Yuhan',font:'"Patrick Hand",cursive',
+ {id:'weird-grown-ups',spine:21,spineBox:[571,650,621,890],hides:[22],spineLook:{bg:'#1f45ad',dark:'#122665',hi:'#3561c4',ink:'rgba(255,240,220,.82)',lines:['There Are Weird','Grown-ups Too']},lettered:true,coverImg:'img/b1-cover.webp',endImg:'img/b1-end.webp',title:'There Are Weird Grown-ups Too',by:'Yuhan',font:'"Patrick Hand",cursive',
   cover:'#2c55c0',coverink:'#fff3e6',paper:'#fffaf2',ink:'#2a2f5c',
   pages:[
    {img:'img/b1-01.webp',v:3,scene:'A playground full of funny, odd little kids, and one tall grown-up peeking in, curious',text:'There are lots of weird kids in the world. So, to be fair, there must be weird grown-ups too.'},
@@ -290,6 +290,8 @@ stage.addEventListener('click',e=>{if(swiped){swiped=false;return}const r=stage.
 stage.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
 stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;turn(dx<0?1:-1)}});
 lamp.addEventListener('click',e=>{if(e.target===lamp)closeBook()});
+function fromHash(){const id=location.hash.slice(1);const b=BOOKS.find(x=>x.id===id);if(b){const el=scene.querySelector(`.sp[data-i="${b.spine}"]`);if(open)closeBook();openBook(b.spine,el)}}
+window.addEventListener('hashchange',fromHash);setTimeout(fromHash,300);
 document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1);else if(e.key==='Escape')closeBook()});
 }
 </script>

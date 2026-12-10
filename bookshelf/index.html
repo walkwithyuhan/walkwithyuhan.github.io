@@ -114,7 +114,27 @@ const SPINES=[
 ];
 // Written books, each sitting on one spine (index into SPINES). Each book has its own look.
 const BOOKS=[
- {spine:21,spineBox:[571,650,621,890],hides:[22],spineLook:{bg:'#1f45ad',dark:'#122665',ink:'rgba(255,240,220,.82)',lines:['There Are Weird','Grown-ups Too']},lettered:true,coverImg:'img/b1-cover.webp',endImg:'img/b1-end.webp',title:'There Are Weird Grown-ups Too',by:'Yuhan',font:'"Patrick Hand",cursive',
+ {spine:3,spineBox:[388,366,431,521],hides:[4],spineLook:{bg:'#1d6a3b',dark:'#0e3a1f',hi:'#2f8a52',ink:'rgba(255,240,220,.85)',lines:['The Quiet','Neighbours']},lettered:true,coverImg:'img/b2-cover.webp',endImg:'img/b2-end.webp',title:'The Quiet Neighbours',by:'Yuhan',font:'"Patrick Hand",cursive',
+  cover:'#2f6fae',coverink:'#fff6e6',paper:'#f6efe0',ink:'#262626',
+  pages:[
+   {img:'img/b2-01.webp',scene:'',text:"Sometimes I stop under a big, big tree in Singapore, and hold my breath."},
+   {img:'img/b2-02.webp',scene:'',text:"It is so calm under there. The sunlight slips through the leaves and tickles me, as if to say, \"Don't be so serious.\""},
+   {img:'img/b2-03.webp',scene:'',text:"A tree feels like a serious grandpa. And a loving mother. Both at once."},
+   {img:'img/b2-04.webp',scene:'',text:"Many of these trees came from far away. Now this is home. They put down their roots and start looking after the neighbours."},
+   {img:'img/b2-05.webp',scene:'',text:"They watch a little girl wobble on her first bike, her mum running behind."},
+   {img:'img/b2-06.webp',scene:'',text:"Years later, they watch the same girl carry the shopping bags for her parents."},
+   {img:'img/b2-07.webp',scene:'',text:"They watch young couples run past in the evening, laughing, and old couples walk by slowly, holding hands."},
+   {img:'img/b2-08.webp',scene:'',text:"They see someone walk past with tears they keep inside. They see someone run past with good news, too excited to wait."},
+   {img:'img/b2-09.webp',scene:'',text:"Trees can't hug us. So they give what they can: a little shade on a hot day, a little roof in the rain."},
+   {img:'img/b2-10.webp',scene:'',text:"But at night, when we're asleep and the moon is watching, the trees start to talk, like old friends around a fire."},
+   {img:'img/b2-11.webp',scene:'',text:"\"So hot today!\" \"And that rain, every single afternoon!\" \"Some birds are building a nest in my hair.\" \"Did you see that cloud? So silly.\""},
+   {img:'img/b2-12.webp',scene:'',text:"They talk about the others too. \"Lucky Tembusu got the sunny spot.\" \"Poor old Ukaa. So many cars, and nobody ever says hi.\""},
+   {img:'img/b2-13.webp',scene:'',text:"Sometimes they laugh so hard, the ground hums a little. Sha-sha-sha."},
+   {img:'img/b2-14.webp',scene:'',text:"Someone walking home late stops. \"...Weird.\" Every tree goes very, very still."},
+   {img:'img/b2-15.webp',scene:'',text:"\"Hmm. Maybe it's just me. It's very late.\" The trees go phew, and start giggling again."},
+   {img:'img/b2-16.webp',scene:'',text:"The trees are always around us, and there will be more and more of them. When I think of that, I feel so lucky."}
+  ]},
+ {spine:21,spineBox:[571,650,621,890],hides:[22],spineLook:{bg:'#1f45ad',dark:'#122665',hi:'#3561c4',ink:'rgba(255,240,220,.82)',lines:['There Are Weird','Grown-ups Too']},lettered:true,coverImg:'img/b1-cover.webp',endImg:'img/b1-end.webp',title:'There Are Weird Grown-ups Too',by:'Yuhan',font:'"Patrick Hand",cursive',
   cover:'#2c55c0',coverink:'#fff3e6',paper:'#fffaf2',ink:'#2a2f5c',
   pages:[
    {img:'img/b1-01.webp',v:3,scene:'A playground full of funny, odd little kids, and one tall grown-up peeking in, curious',text:'There are lots of weird kids in the world. So, to be fair, there must be weird grown-ups too.'},
@@ -165,7 +185,7 @@ const TOYS=[
 ];
 scene.insertAdjacentHTML('beforeend',TOYS.map((t,i)=>{const [l,tp,r,b]=t.box;return `<button class="toy" data-t="${i}" style="left:${l/10.24}%;top:${tp/10.24}%;width:${(r-l)/10.24}%;height:${(b-tp)/10.24}%;background-image:url(img/toy${i}.webp)" aria-label="Poke a plushie"></button>`}).join(''));
 scene.querySelectorAll('.sp.mine').forEach(el=>{const b=BOOKS.find(x=>x.spine===+el.dataset.i),L=b.spineLook;
-  el.style.background=`${FUZZ},linear-gradient(90deg,${L.dark} 0%,${L.bg} 28%,${L.bg} 70%,#3561c4 86%,${L.bg} 100%)`;});
+  el.style.background=`${FUZZ},linear-gradient(90deg,${L.dark} 0%,${L.bg} 28%,${L.bg} 70%,${L.hi||'#3561c4'} 86%,${L.bg} 100%)`;});
 const sps=[...scene.querySelectorAll('.sp:not(.mine)')];
 function fit(){
   const k=scene.clientWidth/1024;scene.style.setProperty('--k',k);

@@ -1,13 +1,13 @@
 import * as THREE from './lib/three.module.js';
-import {WORKS} from './data.js';
-import {MOTION,SPRITES,SPRITE_MOTION,pack} from './motion.js';
+import {WORKS} from './data.js?v=2';
+import {MOTION,SPRITES,SPRITE_MOTION,pack} from './motion.js?v=2';
 const $=s=>document.querySelector(s),N=WORKS.length;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const canvas=$('#gl'),fx=$('#fx'),fc=fx.getContext('2d');
 let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){$('#name').textContent='展厅打不开';$('#by').textContent='这个浏览器没有开启 WebGL，请换用新版 Chrome、Safari 或 Edge。';throw e}
 renderer.outputColorSpace=THREE.LinearSRGBColorSpace; // paint pixels exactly as photographed
 const loader=new THREE.TextureLoader();
-const DPR=Math.min(devicePixelRatio||1,2);
+const DPR=Math.min(devicePixelRatio||1,1.6);
 let VW=1,VH=1,mode='hall',time=0,cur=0,target=0,vel=0,enterK=0;
 const tex=(u,cb)=>{const t=loader.load(u,cb);t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;return t};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,mod=(a,n)=>((a%n)+n)%n;
@@ -47,7 +47,7 @@ WORKS.forEach((w,i)=>{
  const ih=HH-.444,iw=ih*w.hall,W=iw+.444;
  const u={t:{value:0},ph:{value:i*1.9},flat_:{value:0},vel:{value:0},size:{value:new THREE.Vector2(W,HH)},map:{value:null},mount:{value:new THREE.Color().setStyle(w.pc,THREE.LinearSRGBColorSpace)},bg:{value:new THREE.Color().setStyle('#e9e5dc',THREE.LinearSRGBColorSpace)},fog:{value:0},ready:{value:0},op:{value:1}};
  u.map.value=tex(`img/${w.id}_hall.webp`,()=>u.ready.value=1);
- const mesh=new THREE.Mesh(new THREE.PlaneGeometry(W,HH,56,56),new THREE.ShaderMaterial({uniforms:u,vertexShader:clothV,fragmentShader:clothF,side:THREE.DoubleSide,transparent:true}));
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(W,HH,40,40),new THREE.ShaderMaterial({uniforms:u,vertexShader:clothV,fragmentShader:clothF,side:THREE.DoubleSide,transparent:true}));
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;
  mesh.userData.i=i;hall.add(sh,mesh);panels.push({mesh,sh,u,W});
 });
@@ -86,7 +86,7 @@ let act=null,K=1,Kt=1,view={x:0,y:0,s:1},goal={x:0,y:0,s:1},drift=true,loadN=0;
 const hits=(d,x0,y0,x1,y1)=>{const r=Math.max(d.rx,d.ry);return d.cx+r>x0&&d.cx-r<x1&&d.cy+r>y0&&d.cy-r<y1};
 function part(url,rect,list,z,done,outer){
  const n=Math.max(1,list.length),arr=new Float32Array(n*16),dt=new THREE.DataTexture(arr,4,n,THREE.RGBAFormat,THREE.FloatType);dt.needsUpdate=true;
- const cell=z?1.6:Math.max(url.includes('/06_')?2.4:3.4,Math.sqrt(rect[2]*rect[3]/34000));
+ const cell=z?1.6:Math.max(url.includes('/07_')?3.4:4.2,Math.sqrt(rect[2]*rect[3]/22000));
  const g=new THREE.PlaneGeometry(1,1,Math.min(260,Math.ceil(rect[2]/cell)),Math.min(260,Math.ceil(rect[3]/cell)));
  const u={defs:{value:dt},nd:{value:list.length},rect:{value:new THREE.Vector4(...rect)},xf:{value:new THREE.Vector4(0,0,0,0)},spr:{value:new THREE.Vector3(0,0,1)},pivot:{value:new THREE.Vector2(rect[0]+rect[2]/2,rect[1]+rect[3]/2)},outer:{value:new THREE.Vector4(...(outer||[0,0,0,0]))},map:{value:tex(url,done)},op:{value:1}};
  u.map.value.generateMipmaps=true;u.map.value.minFilter=THREE.LinearMipmapLinearFilter;
@@ -115,7 +115,7 @@ function drawWork(dt){
  const b=box();K+=(Kt-K)*(1-Math.exp(-dt*5));if(Math.abs(Kt-K)<.002)K=Kt;
  if(drift&&Kt===1){const nx=goal.x-dt*act.H*.028;const before=goal.x;goal.x=nx;bound(goal);if(goal.x===before||goal.x>nx+.01)drift=false}
  bound(goal);const e=1-Math.exp(-dt*6);view.x=lerp(view.x,goal.x,e);view.y=lerp(view.y,goal.y,e);view.s=lerp(view.s,goal.s,e);
- for(const p of act.parts){pack(p.list,time,K,p.arr);p.dt.needsUpdate=true}
+ const vw=b.w/view.s/2+act.H*.05;for(const p of act.parts){const r=p.u.rect.value;p.m.visible=r.x<view.x+vw&&r.x+r.z>view.x-vw;if(!p.m.visible)continue;pack(p.list,time,K,p.arr);p.dt.needsUpdate=true}
  for(const p of act.sprites){pack(p.list,time,K,p.arr);p.dt.needsUpdate=true;const s=SPRITES[p.n](time);p.u.spr.value.set(s.x*K,s.y*K,lerp(1,s.f,K));p.u.xf.value.w=s.r*K}
  const hw=b.w/view.s/2,hh=b.h/view.s/2;ocam.left=view.x-hw;ocam.right=view.x+hw;ocam.top=-view.y+hh;ocam.bottom=-view.y-hh;ocam.updateProjectionMatrix();
  renderer.setScissorTest(true);renderer.setScissor(b.l,VH-b.t-b.h,b.w,b.h);renderer.setViewport(b.l,VH-b.t-b.h,b.w,b.h);renderer.render(stage,ocam);

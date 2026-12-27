@@ -1,0 +1,73 @@
+/* A pale studio, silk paintings in the air. Each painting lends the page its mineral pigment (--pc). */
+@font-face{font-family:WenKai;src:url(lib/wenkai.woff2) format("woff2");font-display:swap}
+:root{--pc:#a8372a;--paper:#e9e5dc;--ink:#2b2620;--soft:#6a6155;--line:#2b262026;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);font:17px/1.8 WenKai,"Kaiti SC",KaiTi,STKaiti,serif;background:linear-gradient(#e4dfd5 0,#ebe7de 55%,#f7f4ed 74%,#e6e1d7 100%) fixed}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pc);outline-offset:3px}
+#gl,#fx{position:fixed;inset:0;width:100%;height:100%}
+#gl{touch-action:none;cursor:grab}#gl:active{cursor:grabbing}#fx{pointer-events:none}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:center;padding:20px 24px;pointer-events:none;z-index:3}
+header h1{margin:0;font-size:26px;font-weight:400;line-height:1.2;display:flex;align-items:baseline;gap:12px}
+header h1 span{font-size:15px;color:var(--soft)}
+.home{position:absolute;left:24px;top:23px;font-size:15px;color:var(--soft);text-decoration:none;pointer-events:auto}.home:hover{color:var(--ink)}
+#hall{position:fixed;inset:auto 0 0;display:grid;justify-items:center;padding:0 16px max(18px,env(safe-area-inset-bottom));pointer-events:none;z-index:2;transition:opacity .4s}
+#hall>*{pointer-events:auto}
+#plate{text-align:center;pointer-events:none}
+#plate h2{margin:0;font-weight:400;font-size:clamp(32px,4.4vw,54px);line-height:1.15;color:var(--pc)}
+#plate p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
+#plate #en{font-size:15px;margin-top:4px}
+#plate.in>*{animation:rise .6s both}#plate.in p{animation-delay:.07s}#plate.in #by{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+#enter{margin:14px 0 14px;background:var(--ink);color:#f6f2e8;padding:9px 30px;font-size:17px;transition:background .3s}
+#enter:hover{background:var(--pc)}
+#line{display:flex;width:min(720px,94vw)}
+.era{flex:auto;text-align:center;border-top:1px solid var(--line);margin-top:13px}
+.era span{font-size:14px;color:var(--soft);display:block;margin-top:-4px}
+.dots{display:flex;justify-content:space-evenly;margin-top:-14px}
+.dots button{width:28px;height:28px;display:grid;place-items:center}
+.dots i{width:7px;height:7px;background:var(--ink);transform:rotate(45deg);transition:.3s}
+.dots button:hover i{background:var(--pc)}.dots [aria-current=true] i{width:14px;height:14px;background:var(--pc)}
+.nav{position:fixed;top:42%;width:48px;height:64px;font-size:40px;line-height:1;color:var(--soft)}.nav:hover{color:var(--ink)}
+#prev{left:10px}#next{right:10px}
+#work{display:none}
+.leaving #hall,.leaving header{opacity:0}
+body.work{background:#ded8cb}
+.work #hall,.work header{display:none}
+.work #work{display:grid;grid-template-columns:minmax(0,1fr) 400px;position:fixed;inset:0;pointer-events:none;z-index:2}
+#stage{position:relative}
+.wait{position:absolute;inset:0;margin:auto;height:2em;text-align:center;color:var(--soft);opacity:0;pointer-events:none}.loading .wait{opacity:1}
+.tools,.zoom{position:absolute;display:flex;gap:8px;pointer-events:auto}
+.tools{left:18px;right:18px;top:16px;justify-content:space-between}.zoom{right:18px;bottom:18px}
+.tools button,.zoom button{background:#f7f3eaeb;border:1px solid var(--line);padding:4px 14px;font-size:15px;min-height:36px;min-width:38px}
+.tools button:hover,.zoom button:hover{background:#fff}
+#still[aria-pressed=true]{background:var(--pc);color:#fff}
+#mini{position:absolute;left:18px;bottom:18px;width:min(430px,calc(100% - 190px));pointer-events:auto;cursor:ew-resize;touch-action:none;line-height:0;border:1px solid var(--line);overflow:hidden}
+#mini[hidden]{display:none}#mini img{width:100%;height:38px;object-fit:fill;pointer-events:none}
+#mini i{position:absolute;top:0;bottom:0;box-shadow:0 0 0 999px #ded8cba6;border:2px solid var(--pc)}
+#info{pointer-events:auto;overflow-y:auto;background:#f6f2e8;padding:34px 34px 28px;border-left:6px solid var(--pc);animation:slide .5s both;overscroll-behavior:contain}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+#info p{margin:0 0 12px}
+.when{color:var(--soft);font-size:16px}.when b{font-weight:400;background:var(--pc);color:#fff;padding:2px 9px;margin-right:10px}
+#info h2{font-weight:400;font-size:38px;line-height:1.25;margin:6px 0 2px}
+#info .who{font-size:19px;color:var(--pc);margin-bottom:18px}
+#info h3{font-weight:400;font-size:16px;color:var(--pc);margin:24px 0 6px}
+.spots{list-style:none;margin:0;padding:0}
+.spots button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.spots b{font-weight:400}.spots span{color:var(--soft);font-size:15px;text-align:right}.spots button:hover b{color:var(--pc)}
+.eng{font-size:16px;line-height:1.6;color:var(--soft);margin-top:24px!important}.eng b{display:block;font-weight:400;color:var(--ink)}
+dl{display:grid;grid-template-columns:4em 1fr;gap:2px 8px;font-size:15px;margin:20px 0;color:var(--soft)}dd{margin:0;color:var(--ink)}dd i{display:inline-block;width:12px;height:12px;margin-right:6px}
+.src{font-size:14px;color:var(--soft);line-height:1.6}
+.step{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}.step button{text-align:left;line-height:1.5}.step button+button{text-align:right}.step button:hover{color:var(--pc)}
+@media(max-width:900px){
+ body.work{overflow:auto;height:auto}
+ .work #gl,.work #fx{position:absolute;height:100dvh}
+ .work #work{display:block;position:relative}
+ #stage{height:58dvh}
+ #info{border-left:0;border-top:6px solid var(--pc);padding:24px 20px 40px;overflow:visible;position:relative}
+}
+@media(max-width:700px){header{padding-top:46px}header h1 span{font-size:14px}.home{left:16px;top:12px}.nav{display:none}.zoom{bottom:12px;right:12px}#mini{left:12px;bottom:12px}#plate #en{font-size:14px}.dots button{width:24px}}
+@media(max-height:620px){#plate #en{display:none}#enter{margin:6px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
